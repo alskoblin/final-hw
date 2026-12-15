@@ -1,0 +1,39 @@
+name: Проверка магазина
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Режим проверки
+        type: choice
+        options: [full, failure]
+        default: full
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CHECK_MODE: ${{ inputs.mode || 'full' }}
+    steps:
+      - uses: actions/checkout@v6.0.3
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Подготовить Chromium
+        run: mvn -B -ntp test-compile exec:java -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install --with-deps chromium"
+      - name: Выполнить проверки
+        id: run_checks
+        run: java tools/RunChecks.java "$CHECK_MODE"
+      - name: Сохранить отчёты
+        if: ${{ always() && (steps.run_checks.outcome == 'success' || steps.run_checks.outcome == 'failure') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: checks-${{ env.CHECK_MODE }}-${{ github.sha }}
+          path: artifacts/
+          if-no-files-found: error
