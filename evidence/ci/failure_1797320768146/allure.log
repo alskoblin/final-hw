@@ -1,0 +1,26 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24895 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --------------------< ru.mts.itmo:release-workshop >--------------------
+[INFO] Building release-workshop 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- allure:2.15.2:report (default-cli) @ release-workshop ---
+[INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+[INFO] Allure installation directory /home/runner/work/final-hw/final-hw/.allure
+[INFO] Try to finding out allure 2.29.0
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to jvnet-nexus-releases (https://maven.java.net/content/repositories/releases/): (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+[INFO] Generate Allure report (report) with version 2.29.0
+[INFO] Generate Allure report to /home/runner/work/final-hw/final-hw/target/site/allure-maven-plugin
+[INFO] Found results directory /home/runner/work/final-hw/final-hw/target/allure-results
+[INFO] Can't find information about categories
+[INFO] Generate report to /home/runner/work/final-hw/final-hw/target/site/allure-maven-plugin
+Report successfully generated to /home/runner/work/final-hw/final-hw/target/site/allure-maven-plugin
+[INFO] Report generated successfully.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.011 s
+[INFO] Finished at: 2026-12-15T07:46:25Z
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,78 @@
+# Created at 2026-12-15T10:22:00.005
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream 'Downloading Firefox 142.0.1 (playwright build v1495)[2m from https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1495/firefox-mac-arm64.zip[22m'.
+
+# Created at 2026-12-15T10:22:00.678
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|                                                                                |   0% of 89.9 MiB'.
+
+# Created at 2026-12-15T10:22:00.963
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■                                                                        |  10% of 89.9 MiB'.
+
+# Created at 2026-12-15T10:22:01.299
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■■■■■■■■■                                                                |  20% of 89.9 MiB'.
+
+# Created at 2026-12-15T10:22:01.602
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 89.9 MiB'.
+
+# Created at 2026-12-15T10:22:01.937
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 89.9 MiB'.
+
+# Created at 2026-12-15T10:22:02.269
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 89.9 MiB'.
+
+# Created at 2026-12-15T10:22:02.578
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 89.9 MiB'.
+
+# Created at 2026-12-15T10:22:02.915
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 89.9 MiB'.
+
+# Created at 2026-12-15T10:22:03.265
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 89.9 MiB'.
+
+# Created at 2026-12-15T10:22:03.565
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 89.9 MiB'.
+
+# Created at 2026-12-15T10:22:04.642
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 89.9 MiB'.
+
+# Created at 2026-12-15T10:22:04.642
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream 'Firefox 142.0.1 (playwright build v1495) downloaded to /Users/aleksandrskoblin/Library/Caches/ms-playwright/firefox-1495'.
+
+# Created at 2026-12-15T10:22:05.201
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream 'Downloading Webkit 26.0 (playwright build v2215)[2m from https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2215/webkit-mac-15-arm64.zip[22m'.
+
+# Created at 2026-12-15T10:22:06.309
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|                                                                                |   0% of 70.8 MiB'.
+
+# Created at 2026-12-15T10:22:06.658
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■                                                                        |  10% of 70.8 MiB'.
+
+# Created at 2026-12-15T10:22:06.917
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■■■■■■■■■                                                                |  20% of 70.8 MiB'.
+
+# Created at 2026-12-15T10:22:07.163
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 70.8 MiB'.
+
+# Created at 2026-12-15T10:22:07.432
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 70.8 MiB'.
+
+# Created at 2026-12-15T10:22:07.735
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 70.8 MiB'.
+
+# Created at 2026-12-15T10:22:08.035
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 70.8 MiB'.
+
+# Created at 2026-12-15T10:22:08.406
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 70.8 MiB'.
+
+# Created at 2026-12-15T10:22:08.719
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 70.8 MiB'.
+
+# Created at 2026-12-15T10:22:09.034
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 70.8 MiB'.
+
+# Created at 2026-12-15T10:22:11.722
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 70.8 MiB'.
+
+# Created at 2026-12-15T10:22:14.124
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream 'Webkit 26.0 (playwright build v2215) downloaded to /Users/aleksandrskoblin/Library/Caches/ms-playwright/webkit-2215'.
+

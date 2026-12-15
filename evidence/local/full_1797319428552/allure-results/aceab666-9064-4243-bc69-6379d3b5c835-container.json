@@ -1,0 +1,1 @@
+{"uuid":"aceab666-9064-4243-bc69-6379d3b5c835","name":"DB02: Через прямой INSERT попытайтесь записать quantity=0: SQLState 23513. Проверьте отсутствие строки.","children":["c8d10d67-3c2b-4d51-b52c-46fbec642b1b"],"befores":[],"afters":[],"start":1797319434501,"stop":1797319434507}

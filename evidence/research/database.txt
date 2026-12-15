@@ -1,0 +1,3 @@
+SELECT after cancel: CANCELLED
+Duplicate id rejected: SQLState 23505
+Unknown status rejected: SQLState 23513

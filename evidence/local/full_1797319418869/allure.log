@@ -1,0 +1,24 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< ru.mts.itmo:release-workshop >--------------------
+[INFO] Building release-workshop 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- allure:2.15.2:report (default-cli) @ release-workshop ---
+[INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+[INFO] Allure installation directory /Users/aleksandrskoblin/mts-final-hw-1/.allure
+[INFO] Try to finding out allure 2.29.0
+[INFO] Generate Allure report (report) with version 2.29.0
+[INFO] Generate Allure report to /Users/aleksandrskoblin/mts-final-hw-1/target/site/allure-maven-plugin
+[INFO] Found results directory /Users/aleksandrskoblin/mts-final-hw-1/target/allure-results
+[INFO] Can't find information about categories
+[INFO] Generate report to /Users/aleksandrskoblin/mts-final-hw-1/target/site/allure-maven-plugin
+Report successfully generated to /Users/aleksandrskoblin/mts-final-hw-1/target/site/allure-maven-plugin
+[INFO] Report generated successfully.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.085 s
+[INFO] Finished at: 2026-12-15T10:23:48+03:00
+[INFO] ------------------------------------------------------------------------
