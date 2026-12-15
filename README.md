@@ -1,103 +1,49 @@
-# Стартовый проект «Учебный магазин»
+# Учебный магазин · проверка выпуска 1.0.0
 
-Это готовая мишень и каркасы итоговой работы ИТМО. Десять учебных сценариев реализованы. CI настроен в `.github/workflows/checks.yml` и `.gitlab-ci.yml`.
+В проекте 10 учебных тестов для Java, HTTP API, H2 и Chromium. Итоги и решение о выпуске приведены в [отчёте](Отчёт.md).
 
-## Подготовка — до начала 6–8 часов
+## Локальные прогоны
 
-Нужны JDK 21 и Maven 3.9+ (`java -version`, `mvn -version`). Python, Node.js,
-Docker и внешний сервер БД для локальной работы не нужны. Интернет требуется
-при первой загрузке зависимостей, Chromium и генератора Allure.
+Среда фактических прогонов — macOS 15.6.1 (arm64), Temurin 21.0.12.1, Maven 3.9.9, Playwright Java 1.56.0 и Chromium. Для первого запуска нужны JDK 21, Maven 3.9+ и доступ к сети для скачивания зависимостей.
 
-Из этой папки выполните:
+Из корня проекта в обычном Terminal:
 
-```bash
+```sh
+mvn -version
 mvn -B -ntp test-compile
 mvn -B -ntp exec:java -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install chromium"
+
 java tools/RunChecks.java preflight
-```
-
-Linux: вместо `install chromium` используется `install --with-deps chromium`;
-системные пакеты устанавливает преподаватель/администратор заранее. CLI берётся
-из закреплённого Playwright 1.56.0 в pom.xml. Не устанавливайте произвольную
-другую версию через npm. Версии остальных библиотек также закреплены в POM.
-
-Preflight должен выполнить три технические проверки без пропусков и построить
-Allure. Откройте `artifacts/preflight_.../summary.properties`, а отчёт — командой
-`mvn allure:serve` (остановка Ctrl+C). HTML-артефакт также сохраняется в
-`artifacts/preflight_.../site/allure-maven-plugin/`. Просмотр отчёта может требовать
-локального HTTP-сервера; готовая команда serve предусмотрена плагином.
-
-## Приложение
-
-```bash
-mvn compile exec:java -Dexec.mainClass=ru.mts.itmo.finalwork.App
-```
-
-Откройте http://127.0.0.1:8080. Остановка — Ctrl+C. Для другого порта добавьте
-`-Dapp.port=8090`. Приложение доступно только с этого компьютера. H2 находится
-в памяти: перезапуск очищает заказы. В каждой автоматической проверке TestSupport
-поднимает собственный сервер на случайном порту и новую БД; ручной процесс не нужен.
-
-## Тесты
-
-Тесты находятся в `src/test/java/ru/mts/itmo/finalwork/`. TestSupport поднимает локальный сервер, отдельную H2 и Chromium для браузерных тестов.
-
-```bash
-mvn test -Dtest=UnitStudentTest
+java tools/RunChecks.java full
 java tools/RunChecks.java full
 java tools/RunChecks.java smoke
-java tools/RunChecks.java failure
 ```
 
-В режиме smoke выполняются UT02, API03 и UI01. Режим failure намеренно роняет технический тест pipelineSignal, чтобы проверить обработку падения в CI.
+Preflight проверяет три компонента среды. Full запускает 10 учебных и 3 технических теста. Smoke запускает UT02, API03 и UI01. Тесты сами поднимают приложение на случайном локальном порту с отдельной H2. Для UI Playwright запускает Chromium. RunChecks очищает `target/` перед каждым прогоном и сохраняет сводку, JUnit и Allure в отдельном каталоге `artifacts/`.
 
-RunChecks делает clean, запускает тесты, проверяет ID/пропуски/ошибки, строит
-Allure даже после падения, копирует исходные результаты в отдельный каталог
-artifacts и возвращает ненулевой код при любой неуспешной проверке. Смотрите
-maven.log, allure.log и summary.properties. При ошибке загрузки Allure тестовый
-результат сохраняется, а общий прогон не помечается успешным. Bare `mvn test`
-полезен для отладки, но сам по себе не проверяет полноту сдачи.
+## Нагрузка
 
-Если тесты вообще не запускались, например при пустом отборе, Allure HTML может
-отсутствовать; причину смотрите в maven.log и summary.properties.
+В первом терминале запустите приложение, во втором — LoadProbe.
 
-## CI
-
-Поместите содержимое starter в корень своего учебного репозитория GitLab,
-включая `.gitlab-ci.yml`. Преподаватель должен заранее выдать рабочий runner,
-поддерживающий контейнер Maven/JDK 21 и установку Chromium в job. Pipeline
-использует тот же RunChecks. Обычный CHECK_MODE=full; отдельный запуск с
-CHECK_MODE=failure должен стать красным с доступными артефактами. Не ставьте
-allow_failure и не заменяйте ошибку на `|| true`. Для отдельной проверки среды
-можно запускать CHECK_MODE=preflight, но это не зачётный pipeline.
-
-Локальный RunChecks подтверждает команды и сохранение файлов, а не факт работы
-GitLab runner. При timeout/отмене загрузка артефактов не гарантируется. Если
-ошибка произошла в before_script, до тестов, это проблема подготовки среды,
-а не демонстрация падения теста.
-
-## Нагрузка — второй терминал при запущенном приложении
-
-```bash
-java tools/LoadProbe.java http://127.0.0.1:8080 100 2
+```sh
+mvn compile exec:java -Dexec.mainClass=ru.mts.itmo.finalwork.App -Dapp.port=18270
 ```
 
-Пять прогревочных GET /api/orders исключены из результатов. Затем два пользователя
-делают до 100 запросов с паузой 100 мс после каждого ответа. Допустимо 10–200
-запросов и 1–4 пользователя; окно измерения ограничено 30 сек, запрос — 3 сек.
-Это закрытый профиль, не фиксированные RPS. Исходные длительности/статусы и
-summary сохраняются в `artifacts/load_...`. p95 считается nearest-rank по всем
-измеренным запросам, включая ошибки. Нарастания нагрузки нет — это один небольшой
-уровень. Не используйте для вывода о production-ёмкости или пределе H2.
+```sh
+java tools/LoadProbe.java http://127.0.0.1:18270 100 2
+```
 
-## Источники и особенности среды
+После эксперимента остановите приложение через Ctrl+C. LoadProbe записывает `requests.csv` и `summary.properties` в `artifacts/load_…/`.
 
-- [Playwright Java: установка](https://playwright.dev/java/docs/intro)
-- [Playwright: CI](https://playwright.dev/java/docs/ci)
-- [GitLab: artifacts](https://docs.gitlab.com/ci/yaml/#artifactswhen)
+## GitHub Actions
 
-Необязательные переменные для администратора: PLAYWRIGHT_BROWSERS_PATH — место
-установки браузера; WORKSHOP_MAVEN_REPO — изолированный Maven-кэш для RunChecks;
-WORKSHOP_BROWSER — явный executable только для диагностики совместимости.
-Стандартный проверяемый маршрут использует браузер закреплённой версии без
-WORKSHOP_BROWSER. Не применяйте настройки этих переменных глобально.
+Workflow [«Проверка магазина»](.github/workflows/checks.yml) использует Ubuntu 24.04, Java 21 и Playwright. При push запускается `full`. Для контролируемого падения выберите `failure` в **Actions → Проверка магазина → Run workflow**. В этом режиме намеренно падает `EnvironmentTest.pipelineSignal`, а CI сохраняет отчёты. Ссылки на оба прогона и проверенный SHA указаны в [отчёте](Отчёт.md).
+
+## Материалы сдачи
+
+- [Локальные прогоны](evidence/local/)
+- [Артефакты GitHub Actions](evidence/ci/)
+- [CSV нагрузки](evidence/load/requests.csv)
+- [Заметки исследования](evidence/research/)
+
+Для просмотра сохранённого Allure подайте папку `site/allure-maven-plugin/` выбранного прогона через локальный HTTP-сервер. Для результатов последнего прогона в `target/` можно использовать `mvn allure:serve`.
